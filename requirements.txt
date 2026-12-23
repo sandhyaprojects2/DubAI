@@ -1,0 +1,7 @@
+streamlit
+faster-whisper
+argostranslate
+python-dotenv
+requests
+pydub
+pyannote.audio>=4,<5

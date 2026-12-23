@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="DubAI — a video localization studio. Prepare local video for automatic dubbing."><title>DubAI Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<script defer src="vendor/gsap.min.js"></script><script defer src="app.js"></script></head>
+<body>
+<a class="skip" href="#studio">Skip to studio</a>
+<header class="nav"><a class="brand" href="#studio" aria-label="DubAI Studio"><span class="mark"><i></i><i></i><i></i><i></i><i></i></span>Dub<span>AI</span><em>.</em></a></header>
+<main><section class="studio-section" id="studio"><div class="wrap"><div class="section-top studio-heading"><h1>DubAI <em>Studio.</em></h1></div>
+<div class="studio"><div class="studio-bar"><div class="studio-title"><span class="mini-mark" aria-hidden="true">▥</span> New dubbing project</div><span class="mode" id="backendState" role="status">Connecting…</span></div>
+<div class="studio-grid"><div class="preview-pane"><div class="panel-header"><h3>Source video</h3></div><div id="dropZone" class="upload"><div id="uploadEmpty"><div class="upload-icon">↥</div><h3>Drop your video here</h3><p>MP4, MOV, AVI, MKV or WebM · 60 seconds max</p><button class="button primary small" id="browseBtn">Browse files</button></div><video id="video" controls playsinline hidden></video><input id="fileInput" type="file" accept="video/*" hidden></div><div class="file-row"><span id="fileName">No file selected</span><button id="removeFile" class="text-btn" hidden>Remove</button></div></div>
+<div class="settings-pane"><div class="panel-header"><h3>Localization</h3></div><label for="sourceLanguage">Original language</label><select id="sourceLanguage"><option value="auto">Auto-detect</option></select><label for="targetLanguage">Target language</label><select id="targetLanguage"><option value="es">Spanish</option></select><label class="consent"><input type="checkbox" id="consent"> <span>I have permission from every speaker to process this video and clone their voice.</span></label><div class="controls"><button id="dubBtn" class="button primary" disabled>Dub video</button></div><p id="status" class="status" role="status" aria-live="polite">Upload a video to get started.</p><div id="progressBox" class="progress-box" hidden><div class="progress-head"><span id="stage">Preparing video…</span><span id="percent">0%</span></div><progress id="progress" value="0" max="100">0%</progress></div><p id="backendNote" class="backend-note" hidden></p></div></div></div>
+
+<section id="resultPane" class="studio result-pane" hidden aria-label="Dubbed video result"><div class="studio-bar"><div class="studio-title">Dubbed video</div><a id="downloadVideo" class="button primary small" download>Download MP4</a></div><div class="result-body"><video id="resultVideo" controls playsinline preload="metadata"></video><p id="resultMeta" class="result-meta"></p><p id="resultWarning" class="status" hidden></p></div>
+<div id="transcriptPane" class="transcript-pane" hidden>
+  <h2>Transcript</h2>
+  <div class="transcript-scroll" tabindex="0" role="region" aria-label="Original and translated transcripts">
+    <table class="transcript-table">
+      <thead><tr><th scope="col">Speaker / time</th><th scope="col" id="originalHeader">Original transcript</th><th scope="col" id="translatedHeader">Translated transcript</th></tr></thead>
+      <tbody id="transcriptRows"></tbody>
+    </table>
+  </div>
+</div></section></div></section>
+</main>
+</body></html>
