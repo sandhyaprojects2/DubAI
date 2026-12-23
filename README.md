@@ -2,6 +2,12 @@
 
 DubAI is an AI-powered video dubbing application that translates spoken dialogue into another language while preserving individual speakers' voices. It provides a browser-based workspace for uploading a short video, selecting a target language, tracking the processing pipeline, comparing transcripts, and downloading the dubbed video.
 
+## Demo
+
+Watch DubAI in action, from video upload and language selection to the final dubbed video.
+
+[Watch the DubAI demo on YouTube](https://youtu.be/8c8f_btRFxk)
+
 ## Features
 
 - Video upload and source preview with automatic source-language detection
